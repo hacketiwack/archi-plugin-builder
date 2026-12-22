@@ -57,7 +57,7 @@ runs:
       shell: bash
       run: |
         set -e
-        echo "JAVA_VERSION=$(grep '^Bundle-RequiredExecutionEnvironment:' "${{ inputs.name }}/META-INF/MANIFEST.MF" \
+        echo "JAVA_VERSION=$(grep -h '^Bundle-RequiredExecutionEnvironment:' */META-INF/MANIFEST.MF \
           | sed -E 's/.*JavaSE-([0-9]+).*/\1/')" >> "$GITHUB_ENV"
     - name: Set up Java
       uses: actions/setup-java@v5
@@ -72,14 +72,7 @@ runs:
         echo "$HOME/apache-maven-3.9.11/bin" >> $GITHUB_PATH
     - name: Build
       shell: bash
-      run: |
-        echo "--- .mvn ---"
-        cat .mvn/maven.config .mvn/extensions.xml || true
-        echo "--- tycho-version ---"
-        grep -rn "tycho" --include=pom.xml --include=extensions.xml . | grep -i version || true
-        echo "--- Java ---"
-        mvn -version
-        mvn -B -e clean -DskipTests verify -Dtycho-version=5.0.4
+      run: mvn -B -q clean -DskipTests verify
     - name: Package plugin
       shell: bash
       run: |
