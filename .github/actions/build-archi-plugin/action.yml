@@ -36,6 +36,7 @@ runs:
           [[ "$module" == *.tests || "$module" == *.feature ]] && continue
           cp "$GITHUB_ACTION_PATH/pom.xml" "$dir/pom.xml"
           manifest="$dir/META-INF/MANIFEST.MF"
+          sed -i -E 's/(Bundle-RequiredExecutionEnvironment: JavaSE-)[0-9]+/\125/' "$manifest"
           if [ "${{ inputs.version }}" = "snapshot" ]; then
             version="$(grep '^Bundle-Version:' "$manifest" | cut -d' ' -f2)"
             version="${version%.qualifier}-SNAPSHOT"
