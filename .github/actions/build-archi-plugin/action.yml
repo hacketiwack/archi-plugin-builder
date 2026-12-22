@@ -58,7 +58,7 @@ runs:
       run: |
         set -e
         echo "JAVA_VERSION=$(grep -h '^Bundle-RequiredExecutionEnvironment:' */META-INF/MANIFEST.MF \
-          | sed -E 's/.*JavaSE-([0-9]+).*/\1/')" >> "$GITHUB_ENV"
+          | sed -E 's/.*JavaSE-([0-9]+).*/\1/' | sort -n | tail -1)" >> "$GITHUB_ENV"
     - name: Set up Java
       uses: actions/setup-java@v5
       with:
